@@ -11,10 +11,9 @@ This repo is the React front end. It talks to a serverless back end on AWS (kept
 ## Screenshots
 
 *Made-up cases only.*
-
-[New case](docs/screenshots/new-case.png)
-[Shares and ratios](docs/screenshots/case-detail.png)
-[List Cases](docs/screenshots/list-cases.png)
+<img src="docs/screenshots/new-case.png" alt="New Case" width="360">
+<img src="docs/screenshots/case-detail.png" alt="Shares and ratios" width="360">
+<img src="docs/screenshots/list-cases.png" alt="List Cases" width="360">
 
 ---
 
