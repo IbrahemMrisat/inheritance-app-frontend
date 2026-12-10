@@ -45,6 +45,14 @@ node --env-file=.env benchmark/runBenchmark.js --targets legacy:openai:<your-cur
 
 Results are written to `benchmark/results/run-<timestamp>.{json,md}`.
 
+## Engine-only mode (no AI, no API keys)
+
+`AI_PROVIDER=none` uses only `src/engine`, `src/retrieval` and `src/caseService.js`:
+no API keys, no network calls, and none of the AI npm packages are needed (they
+are loaded only when AI is turned on). The explanation is built from the
+engine's own rule trace, in Arabic. See `examples/lambdaHandler.js` for a
+ready handler for `POST /case/new`; keep your existing auth and S3 code.
+
 ## Using it from the existing Lambda
 
 ```js

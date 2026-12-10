@@ -243,20 +243,29 @@ export function calculate(input, opts = {}) {
   const basis = {}; // id -> string
   let awl = null, radd = null, baytAlMal = ZERO;
 
+  // Residuaries get nothing when the fixed shares exhaust the estate; a father or
+  // grandfather who also holds a fixed share keeps that share.
+  const noteNoResidue = () => {
+    const pure = asabaMembers.filter(id => !fard[id]);
+    const withFard = asabaMembers.filter(id => fard[id]);
+    if (pure.length) note('ASABA_NO_RESIDUE', `${pure.map(label).join(' و')}: لا شيء لاستغراق الفروض التركة`);
+    for (const id of withFard) note('ASABA_NO_RESIDUE', `${label(id)}: يأخذ فرضه فقط، ولا يبقى له شيء بالتعصيب`);
+  };
+
   if (fardSum.cmp(ONE) > 0) {
     const awlTo = fardSum.mul(asl);
     awl = { from: asl.toString(), to: awlTo.toString() };
     note('AWL', `مجموع الفروض ${fardSum} أكبر من الواحد، فتعول المسألة من ${asl} إلى ${awlTo}`);
     for (const id of fardIds) { share[id] = fard[id].div(fardSum); basis[id] = 'fard_awl'; }
     for (const id of asabaMembers) if (!fard[id]) { share[id] = ZERO; basis[id] = 'asaba_no_residue'; }
-    if (asabaMembers.length) note('ASABA_NO_RESIDUE', `${asabaMembers.map(label).join(' و')}: لا شيء لاستغراق الفروض`);
+    if (asabaMembers.length) noteNoResidue();
   } else {
     for (const id of fardIds) { share[id] = fard[id]; basis[id] = 'fard'; }
     const residue = ONE.sub(fardSum);
     if (asabaMembers.length) {
       if (residue.isZero()) {
         for (const id of asabaMembers) { share[id] = share[id] ?? ZERO; basis[id] = basis[id] ?? 'asaba_no_residue'; }
-        note('ASABA_NO_RESIDUE', `${asabaMembers.map(label).join(' و')}: لا شيء لاستغراق الفروض التركة`);
+        noteNoResidue();
       } else {
         const ruleId = asabaKind === 'bilghayr' ? 'ASABA_BILGHAYR' : asabaKind === 'maalghayr' ? 'ASABA_MAALGHAYR' : 'ASABA_BINAFS';
         const weight = (id) => BigInt(n(id)) * (asabaKind === 'bilghayr' && HEIRS[id].gender === 'm' ? 2n : 1n);

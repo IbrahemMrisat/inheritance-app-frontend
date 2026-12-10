@@ -13,13 +13,16 @@ import { runDeterministic } from './engine/pipeline.js';
 import { compareWithEngine } from './engine/validate.js';
 import { label } from './engine/heirs.js';
 import { RULES } from './engine/rules.js';
-import { generateJSON } from './ai/aiService.js';
 import { plan, taskConfig } from './ai/modelRouter.js';
 import { relationClassificationPrompt } from './ai/prompts/relationClassification.js';
 import { inheritanceAnalysisPrompt } from './ai/prompts/inheritanceAnalysis.js';
 import { inheritanceExplanationPrompt } from './ai/prompts/inheritanceExplanation.js';
 import { checkExplanation } from './ai/explanationCheck.js';
 import { passagesForRules, citations, loadIndex } from './retrieval/referenceIndex.js';
+
+// The AI SDKs are loaded only when AI is enabled, so AI_PROVIDER=none needs no
+// API keys, no network access and none of the provider npm packages.
+const generateJSON = async (...a) => (await import('./ai/aiService.js')).generateJSON(...a);
 
 export async function analyzeCase(raw, { env = process.env, index = loadIndex(), log = () => {} } = {}) {
   const aiOff = env.AI_PROVIDER === 'none';
@@ -110,7 +113,7 @@ function respond(raw, det, { ai = [], explanation = null, review = null, citatio
     shares: heirs.map(h => ({
       relation: h.count > 1 ? `${h.label} (${h.count})` : h.label,
       fraction: h.share ?? '—',
-      percent: h.percent ?? '—',
+      percent: h.percent == null ? '—' : `${h.percent}%`,
     })),
     basis: explanation?.summary_ar ?? statusMessage(det),
     calculation_details: explanation ? explanation.steps.map(s => `• ${s.text_ar}`).join('\n') : '',
