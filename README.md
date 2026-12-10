@@ -6,13 +6,15 @@ This repo is the React front end. It talks to a serverless back end on AWS (kept
 
 **Status:** working MVP. Next steps are listed in [ROADMAP.md](ROADMAP.md).
 
-<!--## Screenshots
+---
+
+## Screenshots
 
 *Made-up cases only.*
 
-<!-- ![Sign in](docs/screenshots/login.png) -->
-<!-- ![New case](docs/screenshots/new-case.png) -->
-<!-- ![Shares and ratios](docs/screenshots/case-detail.png) -->
+[New case](docs/screenshots/new-case.png)
+[Shares and ratios](docs/screenshots/case-detail.png)
+[List Cases](docs/screenshots/list-cases.png)
 
 ---
 
