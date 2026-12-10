@@ -115,7 +115,9 @@ function respond(raw, det, { ai = [], explanation = null, review = null, citatio
       fraction: h.share ?? '—',
       percent: h.percent == null ? '—' : `${h.percent}%`,
     })),
-    basis: explanation?.summary_ar ?? statusMessage(det),
+    // The old frontend shows only shares/basis/calculation_details, so any
+    // warning that changes how the result may be used goes into `basis`.
+    basis: [warningMessage(det), explanation?.summary_ar ?? statusMessage(det)].filter(Boolean).join('\n'),
     calculation_details: explanation ? explanation.steps.map(s => `• ${s.text_ar}`).join('\n') : '',
   };
   return {
@@ -139,6 +141,15 @@ function respond(raw, det, { ai = [], explanation = null, review = null, citatio
       aiCostUsd: ai.some(a => a.costUsd == null) ? null : ai.reduce((s, a) => s + a.costUsd, 0),
     },
   };
+}
+
+function warningMessage(det) {
+  if (!['needs_review', 'ok_with_review'].includes(det.status)) return '';
+  const msgs = (det.flags ?? []).filter(f => f.severity === 'blocker' || f.severity === 'review').map(f => f.message_ar);
+  const head = det.status === 'needs_review'
+    ? '⚠ نتيجة مبدئية لا يُعتمد عليها قبل مراجعة متخصص:'
+    : '⚠ يُنصح بمراجعة متخصص:';
+  return [head, ...msgs.map(m => `• ${m}`)].join('\n');
 }
 
 function statusMessage(det) {

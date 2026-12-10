@@ -61,3 +61,26 @@ const out = await analyzeCase({ heirs: body.heirs, notes: body.notes });
 // out.shares / out.basis / out.calculation_details  -> what CaseDetail.tsx renders today
 // out.analysis                                      -> status, flags, assumptions, citations, explanation, review
 ```
+
+## Replacing the current AWS Lambda (`lambda/`)
+
+`lambda/` is a drop-in replacement for the existing `InheritanceCalculator` Lambda: same
+request body, S3 bucket and key layout, CORS headers and JWT user id, with the new engine
+and no AI (no API keys, no network calls other than S3). See
+`docs/CURRENT_LAMBDA_COMPARISON.md` for what changes and why (the current engine
+matches 31/46 benchmark cases; this one matches 46/46).
+
+```bash
+sh lambda/build.sh          # → lambda/inheritance-lambda.zip (engine + handler, no AI code)
+```
+
+Deploy (run it yourself; it replaces the live function's code):
+
+```bash
+aws lambda update-function-code --function-name InheritanceCalculator --zip-file fileb://lambda/inheritance-lambda.zip
+```
+
+- Runtime: Node.js 20 or newer. Handler: `index.handler` (unchanged).
+- `@aws-sdk/client-s3` comes from the Lambda runtime; nothing to install.
+- Optional env var `CASES_BUCKET` (default `inheritance-app-cases`).
+- To roll back, re-upload your previous zip with the same command.

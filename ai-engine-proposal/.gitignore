@@ -2,3 +2,4 @@ node_modules/
 benchmark/results/
 .env
 benchmark/legacy-prompt.txt
+lambda/inheritance-lambda.zip

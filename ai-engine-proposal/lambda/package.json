@@ -1,0 +1,13 @@
+{
+  "name": "inheritance-lambda",
+  "version": "2.0.0",
+  "description": "Islamic inheritance calculator: AWS Lambda, deterministic engine, no AI",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "build": "sh build.sh",
+    "deploy": "aws lambda update-function-code --function-name InheritanceCalculator --zip-file fileb://inheritance-lambda.zip"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
