@@ -1,0 +1,19 @@
+{
+  "name": "inheritance-ai-engine-proposal",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "bench:engine": "node benchmark/runBenchmark.js --engine-only",
+    "bench": "node benchmark/runBenchmark.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "@google/genai": "^3.9.0",
+    "openai": "^7.72.0"
+  }
+}

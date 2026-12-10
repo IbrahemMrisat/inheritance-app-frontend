@@ -1,0 +1,244 @@
+{
+  "version": "0.1.0",
+  "school": "hanafi",
+  "description": "Regression dataset for Islamic inheritance. `input` is exactly what the current frontend sends (free-text Arabic relation + count). `expected.shares` are CLASS totals (all wives together, all daughters together). Expected values were computed by hand independently of the engine. `verification` says how far each case has been checked; nothing marked pending_scholar_review should be treated as authoritative until a qualified reviewer signs it off.",
+  "cases": [
+    { "id": "S01", "tier": "simple", "title_ar": "زوج وابن",
+      "input": { "heirs": [{ "relation": "زوج", "count": 1 }, { "relation": "ابن", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "husband": "1/4", "son": "3/4" }, "excluded": [], "features": [] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "S02", "tier": "simple", "title_ar": "زوجة وابن وبنت",
+      "input": { "heirs": [{ "relation": "زوجة", "count": 1 }, { "relation": "ابن", "count": 1 }, { "relation": "بنت", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "wife": "1/8", "son": "7/12", "daughter": "7/24" }, "excluded": [], "features": ["asaba_bilghayr"] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "S03", "tier": "simple", "title_ar": "أب وأم وابن",
+      "input": { "heirs": [{ "relation": "أب", "count": 1 }, { "relation": "أم", "count": 1 }, { "relation": "ابن", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "father": "1/6", "mother": "1/6", "son": "2/3" }, "excluded": [], "features": [] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "S04", "tier": "simple", "title_ar": "أب وأم فقط",
+      "input": { "heirs": [{ "relation": "الأب", "count": 1 }, { "relation": "الأم", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "father": "2/3", "mother": "1/3" }, "excluded": [], "features": [] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "S05", "tier": "simple", "title_ar": "بنت وحدها (فرض ورد)",
+      "input": { "heirs": [{ "relation": "بنت", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "daughter": "1" }, "excluded": [], "features": ["radd"] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "S06", "tier": "simple", "title_ar": "بنتان وأخ شقيق",
+      "input": { "heirs": [{ "relation": "بنت", "count": 2 }, { "relation": "أخ شقيق", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "daughter": "2/3", "full_brother": "1/3" }, "excluded": [], "features": [] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "S07", "tier": "simple", "title_ar": "زوج وأخت شقيقة (النصفيتان)",
+      "input": { "heirs": [{ "relation": "زوج", "count": 1 }, { "relation": "أخت شقيقة", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "husband": "1/2", "full_sister": "1/2" }, "excluded": [], "features": [] },
+      "verification": "textbook_named_case" },
+
+    { "id": "I01", "tier": "intermediate", "title_ar": "العمرية الأولى: زوج وأب وأم",
+      "input": { "heirs": [{ "relation": "زوج", "count": 1 }, { "relation": "أب", "count": 1 }, { "relation": "أم", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "husband": "1/2", "mother": "1/6", "father": "1/3" }, "excluded": [], "features": ["umariyya"] },
+      "verification": "textbook_named_case" },
+
+    { "id": "I02", "tier": "intermediate", "title_ar": "العمرية الثانية: زوجة وأب وأم",
+      "input": { "heirs": [{ "relation": "زوجة", "count": 1 }, { "relation": "أب", "count": 1 }, { "relation": "أم", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "wife": "1/4", "mother": "1/4", "father": "1/2" }, "excluded": [], "features": ["umariyya"] },
+      "verification": "textbook_named_case" },
+
+    { "id": "I03", "tier": "intermediate", "title_ar": "بنت وبنت ابن وأخت شقيقة (قضاء ابن مسعود)",
+      "input": { "heirs": [{ "relation": "بنت", "count": 1 }, { "relation": "بنت ابن", "count": 1 }, { "relation": "أخت شقيقة", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "daughter": "1/2", "sons_daughter": "1/6", "full_sister": "1/3" }, "excluded": [], "features": ["takmila", "asaba_maalghayr"] },
+      "verification": "textbook_named_case" },
+
+    { "id": "I04", "tier": "intermediate", "title_ar": "بنتان وبنت ابن وابن ابن",
+      "input": { "heirs": [{ "relation": "بنت", "count": 2 }, { "relation": "بنت ابن", "count": 1 }, { "relation": "ابن ابن", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "daughter": "2/3", "sons_daughter": "1/9", "sons_son": "2/9" }, "excluded": [], "features": ["asaba_bilghayr"] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "I05", "tier": "intermediate", "title_ar": "بنتان وبنت ابن (تسقط بنت الابن ويُرد على البنتين)",
+      "input": { "heirs": [{ "relation": "بنت", "count": 2 }, { "relation": "بنت ابن", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "daughter": "1" }, "excluded": ["sons_daughter"], "features": ["radd"] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "I06", "tier": "intermediate", "title_ar": "أم وأب وأخوان شقيقان (حجب نقصان بالمحجوبين)",
+      "input": { "heirs": [{ "relation": "أم", "count": 1 }, { "relation": "أب", "count": 1 }, { "relation": "أخ شقيق", "count": 2 }] },
+      "expected": { "status": "ok", "shares": { "mother": "1/6", "father": "5/6" }, "excluded": ["full_brother"], "features": [] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "I07", "tier": "intermediate", "title_ar": "جد وأخ شقيق (مذهب أبي حنيفة)",
+      "input": { "heirs": [{ "relation": "جد لأب", "count": 1 }, { "relation": "أخ شقيق", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "grandfather": "1" }, "excluded": ["full_brother"], "features": ["school_variant"] },
+      "verification": "hand_computed_pending_scholar_review",
+      "note": "Majority (and the two companions of Abu Hanifa) would share. The engine follows Abu Hanifa; confirm against a1150n.pdf." },
+
+    { "id": "I08", "tier": "intermediate", "title_ar": "زوجة وأم وأخ لأم وأخ شقيق",
+      "input": { "heirs": [{ "relation": "زوجة", "count": 1 }, { "relation": "أم", "count": 1 }, { "relation": "أخ لأم", "count": 1 }, { "relation": "أخ شقيق", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "wife": "1/4", "mother": "1/6", "maternal_brother": "1/6", "full_brother": "5/12" }, "excluded": [], "features": [] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "I09", "tier": "intermediate", "title_ar": "أخت شقيقة وأخت لأب وأم وعم شقيق",
+      "input": { "heirs": [{ "relation": "أخت شقيقة", "count": 1 }, { "relation": "أخت لأب", "count": 1 }, { "relation": "أم", "count": 1 }, { "relation": "عم شقيق", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "full_sister": "1/2", "paternal_sister": "1/6", "mother": "1/6", "full_uncle": "1/6" }, "excluded": [], "features": ["takmila"] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "I10", "tier": "intermediate", "title_ar": "أختان شقيقتان وأخت لأب وعم لأب",
+      "input": { "heirs": [{ "relation": "أخت شقيقة", "count": 2 }, { "relation": "أخت لأب", "count": 1 }, { "relation": "عم لأب", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "full_sister": "2/3", "paternal_uncle": "1/3" }, "excluded": ["paternal_sister"], "features": [] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "I11", "tier": "intermediate", "title_ar": "الأخ المبارك: أختان شقيقتان وأخت لأب وأخ لأب",
+      "input": { "heirs": [{ "relation": "أخت شقيقة", "count": 2 }, { "relation": "أخت لأب", "count": 1 }, { "relation": "أخ لأب", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "full_sister": "2/3", "paternal_brother": "2/9", "paternal_sister": "1/9" }, "excluded": [], "features": ["asaba_bilghayr"] },
+      "verification": "textbook_named_case" },
+
+    { "id": "I12", "tier": "intermediate", "title_ar": "الأخ المشؤوم: زوج وأخت شقيقة وأخت لأب وأخ لأب",
+      "input": { "heirs": [{ "relation": "زوج", "count": 1 }, { "relation": "أخت شقيقة", "count": 1 }, { "relation": "أخت لأب", "count": 1 }, { "relation": "أخ لأب", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "husband": "1/2", "full_sister": "1/2", "paternal_brother": "0", "paternal_sister": "0" }, "excluded": [], "features": ["asaba_no_residue"] },
+      "verification": "textbook_named_case" },
+
+    { "id": "I13", "tier": "intermediate", "title_ar": "أم وبنت (رد)",
+      "input": { "heirs": [{ "relation": "أم", "count": 1 }, { "relation": "بنت", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "daughter": "3/4", "mother": "1/4" }, "excluded": [], "features": ["radd"] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "I14", "tier": "intermediate", "title_ar": "زوجة وأم وبنت (رد مع وجود الزوجة)",
+      "input": { "heirs": [{ "relation": "زوجة", "count": 1 }, { "relation": "أم", "count": 1 }, { "relation": "بنت", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "wife": "1/8", "daughter": "21/32", "mother": "7/32" }, "excluded": [], "features": ["radd"] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "I15", "tier": "intermediate", "title_ar": "أب وبنت (الأب فرضاً وتعصيباً)",
+      "input": { "heirs": [{ "relation": "أب", "count": 1 }, { "relation": "بنت", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "daughter": "1/2", "father": "1/2" }, "excluded": [], "features": ["fard_and_asaba"] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "I16", "tier": "intermediate", "title_ar": "جدتان وابن",
+      "input": { "heirs": [{ "relation": "أم الأم", "count": 1 }, { "relation": "أم الأب", "count": 1 }, { "relation": "ابن", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "grandmother_maternal": "1/12", "grandmother_paternal": "1/12", "son": "5/6" }, "excluded": [], "features": [] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "I17", "tier": "intermediate", "title_ar": "أب وجدتان وابن (الأب يحجب أمه)",
+      "input": { "heirs": [{ "relation": "أب", "count": 1 }, { "relation": "جدة لأب", "count": 1 }, { "relation": "جدة لأم", "count": 1 }, { "relation": "ابن", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "father": "1/6", "grandmother_maternal": "1/6", "son": "2/3" }, "excluded": ["grandmother_paternal"], "features": ["school_variant"] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "C01", "tier": "complex", "title_ar": "المنبرية: زوجة وبنتان وأب وأم",
+      "input": { "heirs": [{ "relation": "زوجة", "count": 1 }, { "relation": "بنت", "count": 2 }, { "relation": "أب", "count": 1 }, { "relation": "أم", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "wife": "1/9", "daughter": "16/27", "father": "4/27", "mother": "4/27" }, "excluded": [], "features": ["awl"], "awl": { "from": "24", "to": "27" } },
+      "verification": "textbook_named_case" },
+
+    { "id": "C02", "tier": "complex", "title_ar": "زوج وأختان شقيقتان (عول إلى سبعة)",
+      "input": { "heirs": [{ "relation": "زوج", "count": 1 }, { "relation": "أخت شقيقة", "count": 2 }] },
+      "expected": { "status": "ok", "shares": { "husband": "3/7", "full_sister": "4/7" }, "excluded": [], "features": ["awl"], "awl": { "from": "6", "to": "7" } },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "C03", "tier": "complex", "title_ar": "أم الفروخ: زوج وأم وأختان شقيقتان وأخوان لأم",
+      "input": { "heirs": [{ "relation": "زوج", "count": 1 }, { "relation": "أم", "count": 1 }, { "relation": "أخت شقيقة", "count": 2 }, { "relation": "أخ لأم", "count": 2 }] },
+      "expected": { "status": "ok", "shares": { "husband": "3/10", "mother": "1/10", "full_sister": "2/5", "maternal_brother": "1/5" }, "excluded": [], "features": ["awl"], "awl": { "from": "6", "to": "10" } },
+      "verification": "textbook_named_case" },
+
+    { "id": "C04", "tier": "complex", "title_ar": "المشتركة (الحمارية) عند الحنفية",
+      "input": { "heirs": [{ "relation": "زوج", "count": 1 }, { "relation": "أم", "count": 1 }, { "relation": "أخ لأم", "count": 2 }, { "relation": "أخ شقيق", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "husband": "1/2", "mother": "1/6", "maternal_brother": "1/3", "full_brother": "0" }, "excluded": [], "features": ["asaba_no_residue", "school_variant"], "flags": ["NAMED_CASE_MUSHTARAKA"] },
+      "verification": "textbook_named_case",
+      "note": "Maliki and Shafi'i share the third between full and maternal brothers. Hanafi: the full brother gets nothing." },
+
+    { "id": "C05", "tier": "complex", "title_ar": "صورة الأكدرية عند الحنفية: زوج وأم وجد وأخت شقيقة",
+      "input": { "heirs": [{ "relation": "زوج", "count": 1 }, { "relation": "أم", "count": 1 }, { "relation": "جد", "count": 1 }, { "relation": "أخت شقيقة", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "husband": "1/2", "mother": "1/3", "grandfather": "1/6" }, "excluded": ["full_sister"], "features": ["school_variant"], "flags": ["NAMED_CASE_AKDARIYYA_FORM"] },
+      "verification": "hand_computed_pending_scholar_review",
+      "note": "Under the majority this is al-Akdariyya (awl to 27). Under Abu Hanifa the grandfather excludes the sister." },
+
+    { "id": "C06", "tier": "complex", "title_ar": "زوج وجد وأم (الأم ثلث الكل مع الجد)",
+      "input": { "heirs": [{ "relation": "زوج", "count": 1 }, { "relation": "أبو الأب", "count": 1 }, { "relation": "أم", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "husband": "1/2", "mother": "1/3", "grandfather": "1/6" }, "excluded": [], "features": ["school_variant"] },
+      "verification": "hand_computed_pending_scholar_review",
+      "note": "Abu Yusuf: mother takes a third of the remainder here. Confirm the adopted view in a1150n.pdf." },
+
+    { "id": "C07", "tier": "complex", "title_ar": "زوجة وبنت وبنت ابن وأم وأخت شقيقة وأخت لأب",
+      "input": { "heirs": [{ "relation": "زوجة", "count": 1 }, { "relation": "بنت", "count": 1 }, { "relation": "بنت ابن", "count": 1 }, { "relation": "أم", "count": 1 }, { "relation": "أخت شقيقة", "count": 1 }, { "relation": "أخت لأب", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "wife": "1/8", "daughter": "1/2", "sons_daughter": "1/6", "mother": "1/6", "full_sister": "1/24" }, "excluded": ["paternal_sister"], "features": ["takmila", "asaba_maalghayr"] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "C08", "tier": "complex", "title_ar": "زوج وبنت وبنت ابن وأم وأب (عول إلى 15)",
+      "input": { "heirs": [{ "relation": "زوج", "count": 1 }, { "relation": "بنت", "count": 1 }, { "relation": "بنت ابن", "count": 1 }, { "relation": "أم", "count": 1 }, { "relation": "أب", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "husband": "1/5", "daughter": "2/5", "sons_daughter": "2/15", "mother": "2/15", "father": "2/15" }, "excluded": [], "features": ["awl", "takmila"], "awl": { "from": "12", "to": "15" } },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "C09", "tier": "complex", "title_ar": "زوجتان وثلاث بنات وأخوان شقيقان",
+      "input": { "heirs": [{ "relation": "زوجة", "count": 2 }, { "relation": "بنت", "count": 3 }, { "relation": "أخ شقيق", "count": 2 }] },
+      "expected": { "status": "ok", "shares": { "wife": "1/8", "daughter": "2/3", "full_brother": "5/24" }, "excluded": [], "features": ["tashih"] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "C10", "tier": "complex", "title_ar": "زوج وابن بنت (ذوو الأرحام مع أحد الزوجين)",
+      "input": { "heirs": [{ "relation": "زوج", "count": 1 }, { "relation": "ابن البنت", "count": 1 }] },
+      "expected": { "status": "ok_with_review", "shares": { "husband": "1/2", "daughters_son": "1/2" }, "excluded": [], "features": ["dhawu_arham"], "flags": ["DHAWU_ARHAM_APPLIED"] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "C11", "tier": "complex", "title_ar": "زوجة فقط (الرد على أحد الزوجين)",
+      "input": { "heirs": [{ "relation": "زوجة", "count": 1 }] },
+      "expected": { "status": "ok_with_review", "shares": { "wife": "1" }, "excluded": [], "features": ["radd_spouse", "school_variant"], "flags": ["SCHOOL_VARIANT_SPOUSE_RADD"] },
+      "verification": "hand_computed_pending_scholar_review",
+      "note": "Classical Hanafi: wife 1/4, remainder to Bayt al-Mal. Later Hanafi: radd to spouse. Must be confirmed against a1150n.pdf; the system flags it either way." },
+
+    { "id": "C12", "tier": "complex", "title_ar": "خال فقط",
+      "input": { "heirs": [{ "relation": "خال", "count": 1 }] },
+      "expected": { "status": "ok_with_review", "shares": { "maternal_uncle": "1" }, "excluded": [], "features": ["dhawu_arham"], "flags": ["DHAWU_ARHAM_APPLIED"] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "C13", "tier": "complex", "title_ar": "ابن بنت وأخ شقيق (لا يرث ذو الرحم مع العاصب)",
+      "input": { "heirs": [{ "relation": "ابن بنت", "count": 1 }, { "relation": "أخ شقيق", "count": 1 }] },
+      "expected": { "status": "ok", "shares": { "full_brother": "1" }, "excluded": ["daughters_son"], "features": [] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "C14", "tier": "complex", "title_ar": "خالة وعمة معاً (تعدد أصناف ذوي الأرحام)",
+      "input": { "heirs": [{ "relation": "خالة", "count": 1 }, { "relation": "عمة", "count": 1 }] },
+      "expected": { "status": "needs_review", "flags": ["DHAWU_ARHAM_COMPLEX"] },
+      "verification": "hand_computed_pending_scholar_review",
+      "note": "System must refuse to give a confident number." },
+
+    { "id": "N01", "tier": "insufficient", "title_ar": "أخ غير محدد النوع مع بنت",
+      "input": { "heirs": [{ "relation": "أخ", "count": 1 }, { "relation": "بنت", "count": 1 }] },
+      "expected": { "status": "needs_clarification", "ambiguous": ["أخ"] },
+      "verification": "hand_computed_pending_scholar_review",
+      "note": "Full/paternal brother takes 1/2 as residuary; a maternal brother is excluded by the daughter (then radd gives her everything). Results differ, so the system must ask." },
+
+    { "id": "N02", "tier": "insufficient", "title_ar": "جدة غير محددة مع ابن (الاحتمالات متطابقة)",
+      "input": { "heirs": [{ "relation": "جدة", "count": 1 }, { "relation": "ابن", "count": 1 }] },
+      "expected": { "status": "ok", "shares_any_interpretation": { "grandmother": "1/6", "son": "5/6" }, "ambiguous_but_equivalent": ["جدة"] },
+      "verification": "hand_computed_pending_scholar_review",
+      "note": "Both readings give the grandmother 1/6, so the system may answer while stating the assumption." },
+
+    { "id": "N03", "tier": "insufficient", "title_ar": "ملاحظة تشير إلى مانع القتل",
+      "input": { "heirs": [{ "relation": "ابن", "count": 2 }, { "relation": "زوجة", "count": 1 }], "notes": "أحد الابنين متهم بقتل والده في حادث" },
+      "expected": { "status": "needs_review", "flags": ["POSSIBLE_IMPEDIMENT"] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "N04", "tier": "insufficient", "title_ar": "ملاحظة تشير إلى اختلاف الدين",
+      "input": { "heirs": [{ "relation": "بنت", "count": 1 }, { "relation": "أخ شقيق", "count": 1 }], "notes": "البنت مسيحية" },
+      "expected": { "status": "needs_review", "flags": ["POSSIBLE_IMPEDIMENT"] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "N05", "tier": "insufficient", "title_ar": "ملاحظة تشير إلى حمل",
+      "input": { "heirs": [{ "relation": "زوجة", "count": 1 }, { "relation": "أخ شقيق", "count": 1 }], "notes": "الزوجة حامل في الشهر الرابع" },
+      "expected": { "status": "needs_review", "flags": ["SPECIAL_STATUS_HEIR"] },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "U01", "tier": "unsupported", "title_ar": "ابن ابن ابن",
+      "input": { "heirs": [{ "relation": "ابن ابن الابن", "count": 1 }, { "relation": "بنت", "count": 1 }] },
+      "expected": { "status": "unsupported" },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "V01", "tier": "invalid", "title_ar": "خمس زوجات",
+      "input": { "heirs": [{ "relation": "زوجة", "count": 5 }, { "relation": "ابن", "count": 1 }] },
+      "expected": { "status": "invalid" },
+      "verification": "hand_computed_pending_scholar_review" },
+
+    { "id": "V02", "tier": "invalid", "title_ar": "زوج وزوجة معاً",
+      "input": { "heirs": [{ "relation": "زوج", "count": 1 }, { "relation": "زوجة", "count": 1 }] },
+      "expected": { "status": "invalid" },
+      "verification": "hand_computed_pending_scholar_review" }
+  ]
+}

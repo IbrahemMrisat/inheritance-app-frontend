@@ -1,0 +1,55 @@
+# Inheritance AI engine — proposal and working prototype
+
+This is a **drop-in module for the backend**, not frontend code. It sits here only
+because the backend repository was not accessible in the session that produced it.
+Read `docs/AI_ARCHITECTURE_REPORT.md` first.
+
+```
+src/
+  engine/            deterministic Hanafi faraid engine (authoritative for every share)
+    faraid.js        exclusion → fixed shares → awl → residue → radd → dhawu al-arham → bayt al-mal
+    rules.js         rule catalog: Arabic title, textual basis, reference anchors (pages to be mapped)
+    relations.js     Arabic relation normalizer + notes screening (impediments, pregnancy, ...)
+    pipeline.js      ambiguity enumeration: answer if all readings agree, otherwise ask
+    validate.js      independent invariants + blind LLM-vs-engine comparison
+    fraction.js      exact BigInt fractions
+  ai/
+    aiService.js     provider-independent entry point (config-driven)
+    modelRouter.js   deterministic complexity scoring + per-task model selection
+    providers/       anthropic, gemini, openai (Responses API), openrouter, mock
+    prompts/         inheritanceAnalysis (blind 14-step), inheritanceExplanation, relationClassification
+    explanationCheck.js  rejects explanations that state fractions the engine did not produce
+    pricing.js       per-model prices (verified / unverified marked)
+  retrieval/
+    referenceIndex.js    rule-anchored retrieval (rule ID → verified page/article)
+    documentSearch.js    Arabic BM25, for building the anchors and as a fallback
+  caseService.js     the orchestrator; returns the current frontend's response shape + `analysis`
+benchmark/
+  cases.json         46 regression cases (simple → complex, insufficient info, unsupported, invalid)
+  runBenchmark.js    identical cases + identical prompt for every provider/model
+scripts/ingest_pdf.py  PDF → article-level chunks with page numbers
+test/                54 tests (engine, pipeline, routing, guards)
+```
+
+## Run
+
+```bash
+npm install
+npm test                                   # 54 tests, no network
+node benchmark/runBenchmark.js --engine-only
+node benchmark/runBenchmark.js --dry-run   # calibrates the harness with mock models
+cp .env.example .env                       # then add the keys you have
+node --env-file=.env benchmark/runBenchmark.js --targets anthropic:claude-haiku-5-5,anthropic:claude-sonnet-5-5,anthropic:claude-opus-5-5 --repeats 3
+node --env-file=.env benchmark/runBenchmark.js --targets legacy:openai:<your-current-model>   # baseline; paste the Assistant instructions into benchmark/legacy-prompt.txt first
+```
+
+Results are written to `benchmark/results/run-<timestamp>.{json,md}`.
+
+## Using it from the existing Lambda
+
+```js
+import { analyzeCase } from './ai-engine/src/caseService.js';
+const out = await analyzeCase({ heirs: body.heirs, notes: body.notes });
+// out.shares / out.basis / out.calculation_details  -> what CaseDetail.tsx renders today
+// out.analysis                                      -> status, flags, assumptions, citations, explanation, review
+```
