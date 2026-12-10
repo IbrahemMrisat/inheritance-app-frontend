@@ -4,16 +4,37 @@ An Arabic web app that helps people understand an Islamic inheritance case: ente
 
 This repo is the React front end. It talks to a serverless back end on AWS (kept private).
 
-**Status:** working MVP. Next steps are listed in [ROADMAP.md](ROADMAP.md).
+**Status:** Working MVP. Next steps are listed in [ROADMAP.md](ROADMAP.md).
 
 ---
 
 ## Screenshots
 
 *Made-up cases only.*
-<img src="docs/screenshots/new-case.png" alt="New Case" width="360">
-<img src="docs/screenshots/case-detail.png" alt="Shares and ratios" width="360">
-<img src="docs/screenshots/list-cases.png" alt="List Cases" width="360">
+
+### 1. My Cases – Saved Inheritance Cases
+
+<img src="docs/screenshots/list-cases.png" alt="My Cases - Saved Inheritance Cases" width="600">
+
+View previously created inheritance cases in one place. Each case displays its title, number of heirs, and total heir count, with options to open or delete a saved case.
+
+عرض جميع قضايا الميراث المحفوظة، مع إمكانية فتح كل قضية أو حذفها.
+
+### 2. Case Details – Inheritance Shares and Calculation
+
+<img src="docs/screenshots/case-detail.png" alt="Case Details - Inheritance Shares and Calculation" width="600">
+
+View the inheritance calculation, including each heir's share, percentage, and fraction. The detailed explanation shows the jurisprudential basis and how the estate is distributed, including estimated monetary amounts when provided.
+
+عرض تفاصيل حساب الميراث، بما يشمل نصيب كل وارث ونسبته والأساس الفقهي وتوزيع المبالغ التقديرية.
+
+### 3. New Case – Enter Heirs and Case Information
+
+<img src="docs/screenshots/new-case.png" alt="New Inheritance Case Form" width="600">
+
+Create a new inheritance case by entering an optional title, adding heirs and specifying their counts, and providing additional notes about the estate. Submit the case to generate the inheritance calculation.
+
+إنشاء قضية ميراث جديدة من خلال إدخال الورثة وعددهم وإضافة الملاحظات المتعلقة بالتركة، ثم حفظ القضية وإجراء الحساب.
 
 ---
 
@@ -31,18 +52,18 @@ Islamic inheritance rules are precise and often hard to follow. Families usually
 
 ## Features
 
-- **Sign in** with AWS Cognito (Hosted UI, PKCE)
-- **New case:** add heirs by relationship and count
-- **Case detail:** each heir's share and ratio, with notes
-- **My cases:** list, open and delete saved cases
+- **Sign in** with AWS Cognito (Hosted UI, PKCE).
+- **New case:** add heirs by relationship and count.
+- **Case detail:** each heir's share and ratio, with notes.
+- **My cases:** list, open and delete saved cases.
 
 ## Architecture
 
-```
+```text
 React (Vite, TypeScript, Tailwind)  →  Cognito sign-in
-        │
-        └── HTTPS + JWT  →  API Gateway  →  Lambda  →  S3 (case history)
-                                               └──→  OpenAI (explanations)
+       │
+       └── HTTPS + JWT  →  API Gateway  →  Lambda  →  S3 (case history)
+                                              └──→ OpenAI (explanations)
 ```
 
 The back end (AWS SAM) lives in a separate private repo.
