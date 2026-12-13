@@ -66,7 +66,7 @@ React (Vite, TypeScript, Tailwind)  →  Cognito sign-in
                                               └──→ OpenAI (explanations)
 ```
 
-The back end (AWS SAM) lives in a separate private repo.
+The back end runs on AWS (SAM) and isn't published.
 
 ## Tech stack
 
